@@ -63,7 +63,7 @@ tbody tr {
     transition: background-color 0.2s ease;
 }
 
-/* Чётные и нечётные строки */
+/* Чётные и нечётные строки — чередование фона */
 tbody tr:nth-child(odd) {
     background-color: #ffffff;
 }
@@ -72,10 +72,9 @@ tbody tr:nth-child(even) {
     background-color: #f7f9fc;
 }
 
-/* Hover-эффект */
+/* Hover-эффект при наведении на строку */
 tbody tr:hover {
     background-color: #e8f4fd;
-    transform: scale(1.001);
     transition: background-color 0.2s ease;
 }
 
@@ -85,7 +84,7 @@ tbody td {
     vertical-align: middle;
 }
 
-/* Ссылка "Связаться" */
+/* Ссылка «Связаться» — mailto */
 .email-link {
     color: #2980b9;
     text-decoration: none;
@@ -179,9 +178,8 @@ form {
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
 }
 
-/* Кнопки формы */
-button[type="submit"],
-#cancelBtn {
+/* Кнопка формы */
+button[type="submit"] {
     padding: 12px 28px;
     border: none;
     border-radius: 6px;
@@ -191,9 +189,6 @@ button[type="submit"],
     transition: all 0.2s ease;
     grid-column: span 2;
     justify-self: start;
-}
-
-button[type="submit"] {
     background-color: #27ae60;
     color: #fff;
 }
@@ -201,19 +196,6 @@ button[type="submit"] {
 button[type="submit"]:hover {
     background-color: #219a52;
     box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
-}
-
-#cancelBtn {
-    background-color: #95a5a6;
-    color: #fff;
-}
-
-#cancelBtn:hover {
-    background-color: #7f8c8d;
-}
-
-.hidden {
-    display: none;
 }
 
 /* Адаптивность */
@@ -235,8 +217,7 @@ button[type="submit"]:hover {
         grid-template-columns: 1fr;
     }
 
-    button[type="submit"],
-    #cancelBtn {
+    button[type="submit"] {
         grid-column: span 1;
     }
 }

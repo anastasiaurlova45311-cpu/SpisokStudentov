@@ -46,7 +46,7 @@
                 </select>
             </div>
             <div class="form-group">
-                <label for="height">Рост (см):</label>
+                <label for="height">Рост:</label>
                 <input type="number" id="height" name="height" min="100" max="250" required>
             </div>
             <div class="form-group">
@@ -58,12 +58,11 @@
                 <input type="email" id="email" name="email" required>
             </div>
             <button type="submit" id="submitBtn">Добавить</button>
-            <button type="button" id="cancelBtn" class="hidden">Отмена</button>
         </form>
     </div>
 
     <script>
-        // Исходные данные студентов
+        // Исходные данные студентов (все телефоны уникальны)
         const studentsData = [
             { fio: "АВЛАСОВИЧ Константин Андреевич", age: 20, gender: "М", height: 178, phone: "+7 (912) 345-67-89", email: "avlasovich.k@yandex.ru" },
             { fio: "АНДРЕЕВ Тимофей Денисович", age: 19, gender: "М", height: 175, phone: "+7 (903) 456-78-90", email: "andreev.t@yandex.ru" },
@@ -77,21 +76,21 @@
             { fio: "КОКОРИН Кирилл Викторович", age: 18, gender: "М", height: 174, phone: "+7 (926) 234-56-78", email: "kokorin.k@yandex.ru" },
             { fio: "КОСТЯНОВА Анастасия Максимовна", age: 19, gender: "Ж", height: 168, phone: "+7 (903) 345-67-89", email: "kostyanova.a@yandex.ru" },
             { fio: "КРОПОЧЕВ Вадим Борисович", age: 22, gender: "М", height: 185, phone: "+7 (916) 456-78-90", email: "kropochev.v@yandex.ru" },
-            { fio: "ЛУБКО Екатерина Андреевна", age: 20, gender: "Ж", height: 165, phone: "+7 (925) 567-89-01", email: "lubko.e@yandex.ru" },
-            { fio: "МАНИКОВСКИЙ Артём Николаевич", age: 21, gender: "М", height: 180, phone: "+7 (905) 678-90-12", email: "manikovsky.a@yandex.ru" },
-            { fio: "МЕЛЬНИК Юлия Сергеевна", age: 19, gender: "Ж", height: 170, phone: "+7 (917) 789-01-23", email: "melnik.y@yandex.ru" },
-            { fio: "ОЖЕРЕЛЬЕВА Дарья Сергеевна", age: 18, gender: "Ж", height: 167, phone: "+7 (909) 890-12-34", email: "ozherelyeva.d@yandex.ru" },
-            { fio: "ОСИПЕНКО Никита Максимович", age: 20, gender: "М", height: 178, phone: "+7 (915) 901-23-45", email: "osipenko.n@yandex.ru" },
-            { fio: "ПЕРЕГУДОВ Никита Олегович", age: 23, gender: "М", height: 182, phone: "+7 (926) 012-34-56", email: "peregudov.n@yandex.ru" },
-            { fio: "ПУТИНЦЕВ Иван Дмитриевич", age: 19, gender: "М", height: 176, phone: "+7 (903) 123-45-67", email: "putintsev.i@yandex.ru" },
-            { fio: "РИДЕЛЬ Матвей Егорович", age: 20, gender: "М", height: 179, phone: "+7 (916) 234-56-78", email: "ridel.m@yandex.ru" },
-            { fio: "РОМАНОВА Эвелина Максимовна", age: 18, gender: "Ж", height: 166, phone: "+7 (925) 345-67-89", email: "romanova.e@yandex.ru" },
-            { fio: "СИНОГИНА Полина Алексеевна", age: 21, gender: "Ж", height: 169, phone: "+7 (905) 456-78-90", email: "sinogina.p@yandex.ru" },
-            { fio: "ТЕСЛЯ Владимир Александрович", age: 22, gender: "М", height: 184, phone: "+7 (917) 567-89-01", email: "teslya.v@yandex.ru" },
-            { fio: "ТИХОНОВ Яков Александрович", age: 19, gender: "М", height: 177, phone: "+7 (909) 678-90-12", email: "tikhonov.y@yandex.ru" },
-            { fio: "ФИЛИМОНОВ Сергей Олегович", age: 20, gender: "М", height: 181, phone: "+7 (915) 789-01-23", email: "filimonov.s@yandex.ru" },
-            { fio: "ШУГУРОВА Лиана Раисовна", age: 18, gender: "Ж", height: 164, phone: "+7 (926) 890-12-34", email: "shugurova.l@yandex.ru" },
-            { fio: "ЮРЛОВА Анастасия Андреевна", age: 21, gender: "Ж", height: 171, phone: "+7 (903) 901-23-45", email: "yurlova.a@yandex.ru" }
+            { fio: "ЛУБКО Екатерина Андреевна", age: 20, gender: "Ж", height: 165, phone: "+7 (925) 567-89-02", email: "lubko.e@yandex.ru" },
+            { fio: "МАНИКОВСКИЙ Артём Николаевич", age: 21, gender: "М", height: 180, phone: "+7 (905) 678-90-13", email: "manikovsky.a@yandex.ru" },
+            { fio: "МЕЛЬНИК Юлия Сергеевна", age: 19, gender: "Ж", height: 170, phone: "+7 (917) 789-01-24", email: "melnik.y@yandex.ru" },
+            { fio: "ОЖЕРЕЛЬЕВА Дарья Сергеевна", age: 18, gender: "Ж", height: 167, phone: "+7 (909) 890-12-35", email: "ozherelyeva.d@yandex.ru" },
+            { fio: "ОСИПЕНКО Никита Максимович", age: 20, gender: "М", height: 178, phone: "+7 (915) 901-23-46", email: "osipenko.n@yandex.ru" },
+            { fio: "ПЕРЕГУДОВ Никита Олегович", age: 23, gender: "М", height: 182, phone: "+7 (926) 012-34-57", email: "peregudov.n@yandex.ru" },
+            { fio: "ПУТИНЦЕВ Иван Дмитриевич", age: 19, gender: "М", height: 176, phone: "+7 (903) 123-45-68", email: "putintsev.i@yandex.ru" },
+            { fio: "РИДЕЛЬ Матвей Егорович", age: 20, gender: "М", height: 179, phone: "+7 (916) 234-56-79", email: "ridel.m@yandex.ru" },
+            { fio: "РОМАНОВА Эвелина Максимовна", age: 18, gender: "Ж", height: 166, phone: "+7 (925) 345-67-80", email: "romanova.e@yandex.ru" },
+            { fio: "СИНОГИНА Полина Алексеевна", age: 21, gender: "Ж", height: 169, phone: "+7 (905) 456-78-91", email: "sinogina.p@yandex.ru" },
+            { fio: "ТЕСЛЯ Владимир Александрович", age: 22, gender: "М", height: 184, phone: "+7 (917) 567-89-03", email: "teslya.v@yandex.ru" },
+            { fio: "ТИХОНОВ Яков Александрович", age: 19, gender: "М", height: 177, phone: "+7 (909) 678-90-14", email: "tikhonov.y@yandex.ru" },
+            { fio: "ФИЛИМОНОВ Сергей Олегович", age: 20, gender: "М", height: 181, phone: "+7 (915) 789-01-25", email: "filimonov.s@yandex.ru" },
+            { fio: "ШУГУРОВА Лиана Раисовна", age: 18, gender: "Ж", height: 164, phone: "+7 (926) 890-12-36", email: "shugurova.l@yandex.ru" },
+            { fio: "ЮРЛОВА Анастасия Андреевна", age: 21, gender: "Ж", height: 171, phone: "+7 (903) 901-23-47", email: "yurlova.a@yandex.ru" }
         ];
 
         let editingIndex = -1;
@@ -144,7 +143,6 @@
 
             document.getElementById('submitBtn').textContent = 'Сохранить';
             document.getElementById('formTitle').textContent = 'Редактировать студента';
-            document.getElementById('cancelBtn').classList.remove('hidden');
 
             document.getElementById('studentForm').scrollIntoView({ behavior: 'smooth' });
         }
@@ -170,7 +168,6 @@
             document.getElementById('studentForm').reset();
             document.getElementById('submitBtn').textContent = 'Добавить';
             document.getElementById('formTitle').textContent = 'Добавить студента';
-            document.getElementById('cancelBtn').classList.add('hidden');
         }
 
         // Обработка отправки формы
@@ -187,19 +184,14 @@
             };
 
             if (editingIndex >= 0) {
-                // Сохранить изменения
+                // Обновление существующей строки на месте
                 studentsData[editingIndex] = formData;
             } else {
-                // Добавить нового
+                // Добавление новой строки
                 studentsData.push(formData);
             }
 
             renderTable();
-            resetForm();
-        });
-
-        // Кнопка отмены
-        document.getElementById('cancelBtn').addEventListener('click', function() {
             resetForm();
         });
 
