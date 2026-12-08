@@ -69,12 +69,12 @@ tbody tr:nth-child(odd) {
 }
 
 tbody tr:nth-child(even) {
-    background-color: #f7f9fc;
+    background-color: #eaf2f8;
 }
 
 /* Hover-эффект при наведении на строку */
 tbody tr:hover {
-    background-color: #e8f4fd;
+    background-color: #d4e6f1 !important;
     transition: background-color 0.2s ease;
 }
 
